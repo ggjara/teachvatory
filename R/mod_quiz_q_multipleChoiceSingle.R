@@ -374,7 +374,7 @@ mod_quiz_multipleChoiceSingle_server <- function(id, stringAsFactors = FALSE, ma
             return(
               highchart() |>
                 hc_title(text = "Grouping variable has too many categories. Please select another.") |>
-                hc_add_theme(hc_theme_smpl())
+                hc_add_theme(hc_theme("smpl"))
             )
           }
         }
@@ -382,7 +382,7 @@ mod_quiz_multipleChoiceSingle_server <- function(id, stringAsFactors = FALSE, ma
           return(
             highchart() |>
               hc_title(text = "Question is not categorical. Plot cannot be made.") |>
-              hc_add_theme(hc_theme_smpl())
+              hc_add_theme(hc_theme("smpl"))
           )
         }
         if (!enable_comparison && show_percentage) {
@@ -448,7 +448,7 @@ mod_quiz_multipleChoiceSingle_server <- function(id, stringAsFactors = FALSE, ma
                              style = list(fontFamily = 'Arial, sans-serif'))
               )
             ) |>
-            hc_add_theme(hc_theme_smpl())
+            hc_add_theme(hc_theme("smpl"))
           if (isTRUE(input$quizviz_customize_legend) && nzchar(input$quizviz_custom_legend)) {
             base_chart <- base_chart |> hc_legend(title = list(text = input$quizviz_custom_legend))
           }
@@ -492,7 +492,7 @@ mod_quiz_multipleChoiceSingle_server <- function(id, stringAsFactors = FALSE, ma
                              style = list(fontFamily = 'Arial, sans-serif'))
               )
             ) |>
-            hc_add_theme(hc_theme_smpl())
+            hc_add_theme(hc_theme("smpl"))
         }
       }, error = function(e) {
         message("Error in rendering chart: ", e$message)
